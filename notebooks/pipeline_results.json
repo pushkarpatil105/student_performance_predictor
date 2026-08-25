@@ -1,0 +1,100 @@
+{
+  "shape": [
+    1000,
+    8
+  ],
+  "dtypes": {
+    "gender": "str",
+    "race/ethnicity": "str",
+    "parental level of education": "str",
+    "lunch": "str",
+    "test preparation course": "str",
+    "math score": "int64",
+    "reading score": "int64",
+    "writing score": "int64"
+  },
+  "missing": {
+    "gender": 0,
+    "race/ethnicity": 0,
+    "parental level of education": 0,
+    "lunch": 0,
+    "test preparation course": 0,
+    "math score": 0,
+    "reading score": 0,
+    "writing score": 0
+  },
+  "duplicates": "0",
+  "describe": {
+    "math score": "{'count': 1000.0, 'mean': 66.089, 'std': 15.16308009600945, 'min': 0.0, '25%': 57.0, '50%': 66.0, '75%': 77.0, 'max': 100.0}",
+    "reading score": "{'count': 1000.0, 'mean': 69.169, 'std': 14.600191937252216, 'min': 17.0, '25%': 59.0, '50%': 70.0, '75%': 79.0, 'max': 100.0}",
+    "writing score": "{'count': 1000.0, 'mean': 68.054, 'std': 15.19565701086965, 'min': 10.0, '25%': 57.75, '50%': 69.0, '75%': 79.0, 'max': 100.0}"
+  },
+  "score_correlations": {
+    "math score": "{'math score': 1.0, 'reading score': 0.8175796636720539, 'writing score': 0.8026420459498075}",
+    "reading score": "{'math score': 0.8175796636720539, 'reading score': 1.0, 'writing score': 0.9545980771462476}",
+    "writing score": "{'math score': 0.8026420459498075, 'reading score': 0.9545980771462476, 'writing score': 1.0}"
+  },
+  "insight_corr": "INSIGHT: All three scores are highly correlated with each other (reading-writing: 0.955, math-reading: 0.818, math-writing: 0.803). This suggests that students who perform well in one subject tend to perform well in others. The strong correlation justifies using the average of all three as our prediction target.",
+  "insight_gender": "INSIGHT: Female students score higher in reading (72.6) and writing (72.5) compared to males (65.5, 63.3). However, male students have a slight advantage in math (68.7 vs 63.6). This highlights subject-specific gender differences in performance.",
+  "insight_lunch": "INSIGHT: Students with standard lunch consistently score higher across all subjects (math: 70.0, reading: 71.7, writing: 70.8) compared to those with free/reduced lunch (math: 58.9, reading: 64.7, writing: 63.0). This suggests socioeconomic factors significantly influence academic performance.",
+  "insight_race": "INSIGHT: Group E consistently has the highest average scores across all subjects, while Group A has the lowest. There is a general upward trend from Group A to Group E. The performance gap between the lowest and highest groups is approximately 9.8 points on average, indicating notable performance differences across racial/ethnic groups.",
+  "outlier_counts": {
+    "math score": 8,
+    "reading score": 6,
+    "writing score": 5
+  },
+  "insight_outliers": "INSIGHT: Outlier analysis using the IQR method reveals: math score has 8 outlier(s), reading score has 6 outlier(s), and writing score has 5 outlier(s). The low number of outliers suggests the data is relatively clean and we can proceed without removing any data points.",
+  "pass_fail_dist": {
+    "Pass": 970,
+    "Fail": 30
+  },
+  "cat_values": {
+    "gender": "['female', 'male']",
+    "race/ethnicity": "['group A', 'group B', 'group C', 'group D', 'group E']",
+    "parental level of education": "[\"associate's degree\", \"bachelor's degree\", 'high school', \"master's degree\", 'some college', 'some high school']",
+    "lunch": "['free/reduced', 'standard']",
+    "test preparation course": "['completed', 'none']"
+  },
+  "encoded_features": "['cat__gender_male', 'cat__race/ethnicity_group B', 'cat__race/ethnicity_group C', 'cat__race/ethnicity_group D', 'cat__race/ethnicity_group E', \"cat__parental level of education_bachelor's degree\", 'cat__parental level of education_high school', \"cat__parental level of education_master's degree\", 'cat__parental level of education_some college', 'cat__parental level of education_some high school', 'cat__lunch_standard', 'cat__test preparation course_none']",
+  "feature_target_correlations": {
+    "cat__lunch_standard": 0.2900640218711878,
+    "cat__race/ethnicity_group E": 0.14104990062564,
+    "cat__parental level of education_bachelor's degree": 0.10659929129622503,
+    "cat__parental level of education_master's degree": 0.10241063749251648,
+    "cat__race/ethnicity_group D": 0.058901606134537966,
+    "cat__parental level of education_some college": 0.02676111918554845,
+    "cat__race/ethnicity_group C": -0.030690599433990485,
+    "cat__race/ethnicity_group B": -0.07824653624024683,
+    "cat__parental level of education_some high school": -0.08724683871529118,
+    "cat__gender_male": -0.13086122988485374,
+    "cat__parental level of education_high school": -0.16193570313940048,
+    "cat__test preparation course_none": -0.2567097066562221
+  },
+  "feature_importances": {
+    "cat__lunch_standard": 0.17586155091114888,
+    "cat__test preparation course_none": 0.14601141824721015,
+    "cat__gender_male": 0.11627097491975949,
+    "cat__parental level of education_high school": 0.06974839494763264,
+    "cat__race/ethnicity_group B": 0.06826290931322965,
+    "cat__race/ethnicity_group E": 0.06695240048349345,
+    "cat__race/ethnicity_group D": 0.06634038946121279,
+    "cat__parental level of education_some high school": 0.06509494445479687,
+    "cat__race/ethnicity_group C": 0.06381729684046657,
+    "cat__parental level of education_bachelor's degree": 0.05790456859923558,
+    "cat__parental level of education_some college": 0.054655806045978424,
+    "cat__parental level of education_master's degree": 0.049079345775835614
+  },
+  "insight_features": "INSIGHT: Feature importance analysis reveals that the lunch type is the most influential predictor of student performance, followed by test preparation course completion and parental education level. Race/ethnicity groups also contribute meaningfully. All features carry some predictive value, so we retain all encoded features for model training.",
+  "train_shape": [
+    800,
+    5
+  ],
+  "test_shape": [
+    200,
+    5
+  ],
+  "model_comparison": "[{'Model': 'Linear Regression', 'R\u00b2 Score': 0.1622, 'MAE': 10.4902, 'RMSE': 13.4016}, {'Model': 'Random Forest', 'R\u00b2 Score': 0.0132, 'MAE': 11.367, 'RMSE': 14.5443}]",
+  "best_model": "Linear Regression",
+  "insight_model": "INSIGHT: The Linear Regression model outperforms the other with an R\u00b2 score of 0.1622, MAE of 10.4902, and RMSE of 13.4016. The higher R\u00b2 indicates it explains more variance in the target variable. This is expected since Linear Regression provides a strong baseline, making it the better choice for this prediction task.",
+  "demo_predictions": "[{'inputs': {'gender': 'female', 'race_ethnicity': 'group B', 'parental_education': \"bachelor's degree\", 'lunch': 'standard', 'test_prep': 'completed'}, 'predicted_score': np.float64(80.84)}, {'inputs': {'gender': 'male', 'race_ethnicity': 'group C', 'parental_education': 'some college', 'lunch': 'free/reduced', 'test_prep': 'none'}, 'predicted_score': np.float64(56.37)}, {'inputs': {'gender': 'female', 'race_ethnicity': 'group E', 'parental_education': \"master's degree\", 'lunch': 'standard', 'test_prep': 'completed'}, 'predicted_score': np.float64(85.37)}, {'inputs': {'gender': 'male', 'race_ethnicity': 'group A', 'parental_education': 'high school', 'lunch': 'free/reduced', 'test_prep': 'none'}, 'predicted_score': np.float64(51.65)}]"
+}
